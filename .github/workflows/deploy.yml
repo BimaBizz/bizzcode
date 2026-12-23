@@ -60,14 +60,14 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: 🚀 Trigger Dokploy Deployment Webhook
-        if: ${{ secrets.DOKPLOY_WEBHOOK_URL != '' }}
+        env:
+          DOKPLOY_WEBHOOK_URL: ${{ secrets.DOKPLOY_WEBHOOK_URL }}
         run: |
-          echo "Triggering Dokploy deploy webhook..."
-          curl -fsSL -X POST "${{ secrets.DOKPLOY_WEBHOOK_URL }}"
-          echo "Dokploy deployment triggered successfully!"
-
-      - name: ℹ️ Check Dokploy Webhook Secret
-        if: ${{ secrets.DOKPLOY_WEBHOOK_URL == '' }}
-        run: |
-          echo "Docker image pushed to GHCR, but DOKPLOY_WEBHOOK_URL secret is not set."
-          echo "Add DOKPLOY_WEBHOOK_URL in GitHub Repository Secrets to auto-deploy to Dokploy."
+          if [ -n "$DOKPLOY_WEBHOOK_URL" ]; then
+            echo "Triggering Dokploy deploy webhook..."
+            curl -fsSL -X POST "$DOKPLOY_WEBHOOK_URL"
+            echo "Dokploy deployment triggered successfully!"
+          else
+            echo "Docker image pushed to GHCR, but DOKPLOY_WEBHOOK_URL secret is not set."
+            echo "Add DOKPLOY_WEBHOOK_URL in GitHub Repository Secrets to auto-deploy to Dokploy."
+          fi
