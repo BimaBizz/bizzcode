@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { localePath } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
-import { BMDevMark, BMDevWordmark } from "@/components/ui/bmdev-logo";
+import { BMDevMark } from "@/components/ui/bmdev-logo";
 
 function DesktopMenuItem({ item, locale }) {
   const hasChildren = Array.isArray(item.children) && item.children.length > 0;
@@ -154,13 +154,15 @@ export default function HeaderNavigation({
         {/* Brand Mark */}
         <Link
           href={localePath(locale)}
-          className="flex items-center gap-3 text-[#111111] transition-all group"
-          aria-label={siteTitle || "BMDev"}
+          className="flex items-center gap-2.5 text-[#111111] hover:opacity-90 transition-opacity group"
         >
-          <div className="w-9 h-9 rounded-lg bg-[#111111] border border-[#111111] shadow-[2px_2px_0px_#D9541E] group-hover:translate-x-[1px] group-hover:translate-y-[1px] group-hover:shadow-[1px_1px_0px_#D9541E] transition-all duration-200 flex items-center justify-center p-1.5 text-[#F3EEE3]">
-            <BMDevMark className="w-6 h-6 text-[#F3EEE3]" />
+          <div className="w-8 h-8 rounded-lg bg-[#F3EEE3] border border-[#111111]/20 flex items-center justify-center p-1 text-[#111111]">
+            <BMDevMark className="w-6 h-6 text-[#111111]" />
           </div>
-          <BMDevWordmark className="h-4 w-auto text-[#111111]" />
+          <span className="font-semibold text-base tracking-tight text-[#111111]">
+            {siteTitle || "BMDev"}
+            <span className="text-[#D9541E]">.</span>
+          </span>
         </Link>
 
         {/* Desktop Navigation */}

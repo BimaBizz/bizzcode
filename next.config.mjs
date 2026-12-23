@@ -18,6 +18,7 @@ if (process.env.COCKPIT_API_URL) {
 }
 
 const nextConfig = {
+  output: "standalone",
   cacheComponents: false,
   images: {
     remotePatterns,
