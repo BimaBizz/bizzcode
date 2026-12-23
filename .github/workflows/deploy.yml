@@ -1,4 +1,4 @@
-name: Build and Deploy to Dokploy
+name: Deploy
 
 on:
   push:
@@ -11,36 +11,36 @@ env:
   IMAGE_NAME: ${{ github.repository }}
 
 jobs:
-  build-and-deploy:
-    name: Build Docker Image & Trigger Dokploy
+  deploy:
+    name: Build and deploy
     runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
 
     steps:
-      - name: 📥 Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: 📝 Prepare build-time env (.env.production)
+      - name: Write .env.production
         run: |
           if [ -n "${{ secrets.ENV_PRODUCTION }}" ]; then
             printf '%s\n' "${{ secrets.ENV_PRODUCTION }}" > .env.production
           else
-            echo "Warning: ENV_PRODUCTION secret is not set, building with defaults."
+            echo "ENV_PRODUCTION is empty, using defaults"
           fi
 
-      - name: 🔧 Set up Docker Buildx
+      - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      - name: 🔐 Log in to GitHub Container Registry (GHCR)
+      - name: Log in to GHCR
         uses: docker/login-action@v3
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: 🏷️ Extract Docker metadata
+      - name: Build image metadata
         id: meta
         uses: docker/metadata-action@v5
         with:
@@ -49,7 +49,7 @@ jobs:
             type=raw,value=latest
             type=sha,prefix=sha-
 
-      - name: 🐳 Build and push Docker image
+      - name: Build and push image
         uses: docker/build-push-action@v6
         with:
           context: .
@@ -59,15 +59,13 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      - name: 🚀 Trigger Dokploy Deployment Webhook
+      - name: Trigger Dokploy deploy
         env:
           DOKPLOY_WEBHOOK_URL: ${{ secrets.DOKPLOY_WEBHOOK_URL }}
         run: |
           if [ -n "$DOKPLOY_WEBHOOK_URL" ]; then
-            echo "Triggering Dokploy deploy webhook..."
             curl -fsSL -X POST "$DOKPLOY_WEBHOOK_URL"
-            echo "Dokploy deployment triggered successfully!"
+            echo "Dokploy deploy triggered"
           else
-            echo "Docker image pushed to GHCR, but DOKPLOY_WEBHOOK_URL secret is not set."
-            echo "Add DOKPLOY_WEBHOOK_URL in GitHub Repository Secrets to auto-deploy to Dokploy."
+            echo "DOKPLOY_WEBHOOK_URL is not set; skipped Dokploy trigger"
           fi

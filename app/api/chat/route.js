@@ -1,10 +1,10 @@
-import { COCKPIT_API_URL, COCKPIT_API_KEY } from "@/config/cockpit";
+import { COCKPIT_INTERNAL_API_URL, COCKPIT_API_KEY } from "@/config/cockpit";
 
 export async function POST(req) {
   try {
     const { messages, uid, useTools } = await req.json();
 
-    const response = await fetch(`${COCKPIT_API_URL}/autopilot/chat`, {
+    const response = await fetch(`${COCKPIT_INTERNAL_API_URL}/autopilot/chat`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

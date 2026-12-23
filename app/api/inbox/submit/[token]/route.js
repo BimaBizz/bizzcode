@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
-import { COCKPIT_API_URL, COCKPIT_API_KEY } from "@/config/cockpit";
+import { COCKPIT_INTERNAL_API_URL, COCKPIT_API_KEY } from "@/config/cockpit";
 
 export async function POST(request, context) {
   const { token } = await context.params;
 
-  if (!COCKPIT_API_URL) {
+  if (!COCKPIT_INTERNAL_API_URL) {
     return NextResponse.json({ error: "Missing COCKPIT_API_URL configuration" }, { status: 500 });
   }
 
@@ -28,7 +28,7 @@ export async function POST(request, context) {
       // Do not manually set Content-Type for FormData, browser/fetch handles the boundary.
     }
 
-    const targetUrl = `${COCKPIT_API_URL}/inbox/submit/${token}`;
+    const targetUrl = `${COCKPIT_INTERNAL_API_URL}/inbox/submit/${token}`;
     const response = await fetch(targetUrl, fetchOptions);
 
     const text = await response.text();

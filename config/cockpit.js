@@ -32,6 +32,8 @@ const parseLocaleMap = (value) => {
 };
 
 export const COCKPIT_API_URL = process.env.COCKPIT_API_URL?.replace(/\/$/, "") || "";
+export const COCKPIT_INTERNAL_API_URL =
+  process.env["COCKPIT_INTERNAL_API_URL"]?.replace(/\/$/, "") || COCKPIT_API_URL;
 export const COCKPIT_API_KEY = process.env.COCKPIT_API_KEY || "";
 export const COCKPIT_PREVIEW_API_KEY = process.env.COCKPIT_PREVIEW_API_KEY || COCKPIT_API_KEY;
 
