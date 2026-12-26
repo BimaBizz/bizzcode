@@ -4,6 +4,7 @@ import CockpitImage from "@/components/cockpit-image";
 import { LOCALES } from "@/config/cockpit";
 import { getAllPostSlugs, getPostBySlug } from "@/lib/cockpit-queries";
 import { isSupportedLocale } from "@/lib/i18n";
+import { sanitizeCmsHtml } from "@/lib/sanitize";
 
 // TODO: Cache Components adoption. Refactor this route so this opt-out can be removed.
 // See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
@@ -63,7 +64,7 @@ export default async function BlogDetailPage({ params }) {
 
       <div
         className="prose prose-neutral max-w-none prose-headings:text-[#111111] prose-p:text-[#57534E] prose-a:text-[#D9541E]"
-        dangerouslySetInnerHTML={{ __html: post.content || "" }}
+        dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(post.content || "") }}
       />
     </article>
   );

@@ -23,9 +23,11 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Write .env.production
+        env:
+          ENV_PRODUCTION: ${{ secrets.ENV_PRODUCTION }}
         run: |
-          if [ -n "${{ secrets.ENV_PRODUCTION }}" ]; then
-            printf '%s\n' "${{ secrets.ENV_PRODUCTION }}" > .env.production
+          if [ -n "$ENV_PRODUCTION" ]; then
+            printf '%s\n' "$ENV_PRODUCTION" > .env.production
           else
             echo "ENV_PRODUCTION is empty, using defaults"
           fi

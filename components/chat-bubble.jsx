@@ -22,7 +22,9 @@ const parseMarkdown = (text) => {
   let html = text
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 
   // 2. Parse Markdown Tables into compact mobile-friendly cards
   const lines = html.split("\n");
@@ -90,10 +92,12 @@ const parseMarkdown = (text) => {
 
   let parsedText = parsedLines.join("\n");
 
-  // 3. Parse links [Label](URL)
+  // 3. Parse links [Label](URL) with safe scheme allowlist
   parsedText = parsedText.replace(/\[([^\]]+)\]\(\s*([^\s)]+)\s*\)/g, (match, label, url) => {
-    const cleanUrl = url.replace(/&lt;/g, "<").replace(/&gt;/g, ">").trim();
-    const isExternal = cleanUrl.startsWith("http") || cleanUrl.startsWith("//");
+    const cleanUrl = url.trim();
+    const isSafe = /^(https?:\/\/|\/(?!\/)|mailto:)/i.test(cleanUrl);
+    if (!isSafe) return label;
+    const isExternal = /^https?:\/\//i.test(cleanUrl);
     const target = isExternal ? 'target="_blank" rel="noopener noreferrer"' : 'target="_self"';
     return `<a href="${cleanUrl}" ${target} class="text-[#D9541E] hover:underline font-medium">${label}</a>`;
   });
@@ -126,7 +130,7 @@ export default function ChatBubble() {
   const chatUidRef = useRef(null);
 
   useEffect(() => {
-    chatUidRef.current = "chat-" + Math.random().toString(36).substring(2, 11);
+    chatUidRef.current = `chat-${crypto.randomUUID()}`;
   }, []);
 
   useEffect(() => {
@@ -167,20 +171,21 @@ export default function ChatBubble() {
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
       let done = false;
-      let text = "";
+      let accumulatedText = "";
 
       while (!done) {
         const { value, done: doneReading } = await reader.read();
         done = doneReading;
-        const chunkValue = decoder.decode(value);
-        text += chunkValue;
+        const chunkValue = decoder.decode(value, { stream: !done });
+        accumulatedText += chunkValue;
+        const snapshot = accumulatedText;
 
         setMessages((prev) => {
           const list = [...prev];
           if (list.length > 0) {
             list[list.length - 1] = {
               role: "assistant",
-              content: text,
+              content: snapshot,
             };
           }
           return list;
@@ -210,7 +215,7 @@ export default function ChatBubble() {
 
   const handleReset = () => {
     if (isLoading) return;
-    chatUidRef.current = "chat-" + Math.random().toString(36).substring(2, 11);
+    chatUidRef.current = `chat-${crypto.randomUUID()}`;
     setMessages([INITIAL_MESSAGE]);
     setInputValue("");
   };

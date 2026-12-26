@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import hljs from "highlight.js";
 import "highlight.js/styles/base16/gruvbox-dark-hard.min.css";
+import { sanitizeCmsHtml } from "@/lib/sanitize";
 
 export default function HighlightedHtml({ html, className }) {
   const containerRef = useRef(null);
@@ -60,7 +61,7 @@ export default function HighlightedHtml({ html, className }) {
     <div
       ref={containerRef}
       className={className}
-      dangerouslySetInnerHTML={{ __html: html }}
+      dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(html) }}
     />
   );
 }

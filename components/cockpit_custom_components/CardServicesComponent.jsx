@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { localePath } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { sanitizeCmsHtml } from "@/lib/sanitize";
 
 /**
  * Format slug into human-readable title (e.g. "pt-magna-aneka-sumber" -> "PT Magna Aneka Sumber")
@@ -164,7 +165,7 @@ export default function CardServicesComponent({ data, locale }) {
                   prose-ul:pl-4 
                   prose-li:text-xs sm:prose-li:text-sm prose-li:text-[#57534E]
                   marker:text-[#D9541E] prose-li:marker:text-[#D9541E]"
-                dangerouslySetInnerHTML={{ __html: cleanWysiwygHtml(activeItem.serviceContent) }}
+                dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(cleanWysiwygHtml(activeItem.serviceContent)) }}
               />
             )}
 

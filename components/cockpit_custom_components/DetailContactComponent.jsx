@@ -1,3 +1,5 @@
+import { sanitizeCmsHtml } from "@/lib/sanitize";
+
 export default function DetailContactComponent({ data }) {
   if (!data) return null;
 
@@ -20,7 +22,7 @@ export default function DetailContactComponent({ data }) {
       {iconHtml && (
         <div
           className="h-10 w-10 shrink-0 flex items-center justify-center p-2 rounded-lg bg-[#111111] text-[#D9541E] border border-[#111111] detail-contact-icon"
-          dangerouslySetInnerHTML={{ __html: iconHtml }}
+          dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(iconHtml) }}
         />
       )}
 

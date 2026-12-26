@@ -6,6 +6,7 @@ import LayoutRenderer from "@/components/layout-renderer";
 import { PRO_PAGES_ENABLED } from "@/config/cockpit";
 import { getLatestPosts, getPageBySlug, getSiteSettings } from "@/lib/cockpit-queries";
 import { isSupportedLocale, localePath } from "@/lib/i18n";
+import { sanitizeCmsHtml } from "@/lib/sanitize";
 
 // TODO: Cache Components adoption. Refactor this route so this opt-out can be removed.
 // See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
@@ -138,7 +139,7 @@ export default async function LocaleHomePage({ params }) {
             {hasHtmlContent ? (
               <div
                 className="prose prose-neutral max-w-none prose-headings:text-[#111111] prose-p:text-[#57534E] prose-a:text-[#D9541E]"
-                dangerouslySetInnerHTML={{ __html: htmlContent }}
+                dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(htmlContent) }}
               />
             ) : null}
           </article>

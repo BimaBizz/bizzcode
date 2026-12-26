@@ -1,8 +1,14 @@
 import { NextResponse } from "next/server";
 import { COCKPIT_INTERNAL_API_URL, COCKPIT_API_KEY } from "@/config/cockpit";
 
+const TOKEN_PATTERN = /^[a-zA-Z0-9_-]+$/;
+
 export async function POST(request, context) {
   const { token } = await context.params;
+
+  if (!token || !TOKEN_PATTERN.test(token)) {
+    return NextResponse.json({ error: "Invalid form token" }, { status: 400 });
+  }
 
   if (!COCKPIT_INTERNAL_API_URL) {
     return NextResponse.json({ error: "Missing COCKPIT_API_URL configuration" }, { status: 500 });
@@ -28,7 +34,7 @@ export async function POST(request, context) {
       // Do not manually set Content-Type for FormData, browser/fetch handles the boundary.
     }
 
-    const targetUrl = `${COCKPIT_INTERNAL_API_URL}/inbox/submit/${token}`;
+    const targetUrl = `${COCKPIT_INTERNAL_API_URL}/inbox/submit/${encodeURIComponent(token)}`;
     const response = await fetch(targetUrl, fetchOptions);
 
     const text = await response.text();
@@ -42,6 +48,6 @@ export async function POST(request, context) {
     return NextResponse.json(data, { status: response.status });
   } catch (error) {
     console.error("Inbox submit proxy error:", error);
-    return NextResponse.json({ error: error.message || "Failed to submit form to inbox" }, { status: 500 });
+    return NextResponse.json({ error: "Failed to submit form to inbox" }, { status: 500 });
   }
 }

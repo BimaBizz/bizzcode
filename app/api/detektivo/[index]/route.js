@@ -32,10 +32,11 @@ export async function GET(request, context) {
 
     return Response.json(payload);
   } catch (error) {
+    console.error("Detektivo search error:", error);
     return Response.json(
       {
         ok: false,
-        message: error instanceof Error ? error.message : "Detektivo request failed",
+        message: "Detektivo request failed",
       },
       { status: 500 }
     );

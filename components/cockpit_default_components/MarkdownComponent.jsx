@@ -6,12 +6,20 @@ const escapeHtml = (value = "") =>
     .replace(/\"/g, "&quot;")
     .replace(/'/g, "&#39;");
 
+const isSafeUrl = (url = "") => /^(https?:\/\/|\/(?!\/)|mailto:)/i.test(url.trim());
+
 const renderInlineMarkdown = (value = "") => {
   return value
     .replace(/`([^`]+)`/g, "<code>$1</code>")
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/\*([^*]+)\*/g, "<em>$1</em>")
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_match, label, url) => {
+      if (!isSafeUrl(url)) return label;
+      const trimmed = url.trim();
+      const isExternal = /^https?:\/\//i.test(trimmed);
+      const attrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : "";
+      return `<a href="${trimmed}"${attrs}>${label}</a>`;
+    });
 };
 
 const markdownToHtml = (markdown = "") => {

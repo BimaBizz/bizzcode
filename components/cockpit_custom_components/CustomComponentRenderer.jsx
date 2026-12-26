@@ -27,6 +27,7 @@ import CardImageComponent from "./CardImageComponent";
 import DetailContactComponent from "./DetailContactComponent";
 import CardServicesComponent from "./CardServicesComponent";
 import CardCtaComponent from "./CardCtaComponent";
+import { sanitizeCmsHtml } from "@/lib/sanitize";
 
 
 export default function CustomComponentRenderer({ rawComponent, item, data, nestedComponents, locale, LayoutRenderer }) {
@@ -128,11 +129,11 @@ export default function CustomComponentRenderer({ rawComponent, item, data, nest
   }
 
   if (typeof data?.html === "string" && data.html.trim()) {
-    return <div className="max-w-none" dangerouslySetInnerHTML={{ __html: data.html }} />;
+    return <div className="max-w-none" dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(data.html) }} />;
   }
 
   if (typeof data?.content === "string" && data.content.trim()) {
-    return <div className="prose prose-neutral max-w-none text-[#111111] prose-headings:font-sans prose-headings:text-[#111111] prose-p:text-[#57534E] prose-a:text-[#D9541E]" dangerouslySetInnerHTML={{ __html: data.content }} />;
+    return <div className="prose prose-neutral max-w-none text-[#111111] prose-headings:font-sans prose-headings:text-[#111111] prose-p:text-[#57534E] prose-a:text-[#D9541E]" dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(data.content) }} />;
   }
 
   return null;

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { COCKPIT_MULTI_LANGUAGE_ENABLED } from "@/config/cockpit";
+import { sanitizeCmsHtml } from "@/lib/sanitize";
 
 const toLocalHref = (url, locale) => {
   if (!url) return "#";
@@ -32,7 +33,7 @@ export default function HeroComponent({ data, locale }) {
       {/* Main Headline */}
       <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-[#111111] leading-[1.05]">
         {headline ? (
-          <span dangerouslySetInnerHTML={{ __html: headline.replace(/<em>/g, '<em class="not-italic text-[#D9541E] font-bold">') }} />
+          <span dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(headline.replace(/<em>/g, '<em class="not-italic text-[#D9541E] font-bold">')) }} />
         ) : (
           <>
             Crafting digital <em className="not-italic text-[#D9541E] font-bold">masterpieces</em>, one system at a time.

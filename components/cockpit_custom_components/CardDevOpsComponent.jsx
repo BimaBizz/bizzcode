@@ -1,5 +1,6 @@
 import CockpitImage from "@/components/cockpit-image";
 import { COCKPIT_API_URL } from "@/config/cockpit";
+import { sanitizeCmsHtml } from "@/lib/sanitize";
 
 const toOrigin = (apiUrl) => {
   if (!apiUrl) return "";
@@ -61,7 +62,7 @@ export default function CardDevOpsComponent({ data }) {
           {headerIcon && (
             <div
               className="h-10 w-10 flex items-center justify-center p-2 rounded-lg bg-[#111111] text-[#F3EEE3] border border-[#111111] devops-card-icon"
-              dangerouslySetInnerHTML={{ __html: headerIcon }}
+              dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(headerIcon) }}
             />
           )}
           {headerTitle && (

@@ -5,6 +5,7 @@ import LayoutRenderer from "@/components/layout-renderer";
 import CockpitCollectionPage from "@/components/cockpit-collection-page";
 import { getAllPageSlugs, getPageBySlug, getSiteSettings } from "@/lib/cockpit-queries";
 import { isSupportedLocale } from "@/lib/i18n";
+import { sanitizeCmsHtml } from "@/lib/sanitize";
 import { getItems } from "@/lib/cockpit";
 
 // TODO: Cache Components adoption. Refactor this route so this opt-out can be removed.
@@ -180,7 +181,7 @@ export default async function DynamicPage({ params, searchParams }) {
 
       <div
         className="prose prose-neutral max-w-none prose-headings:text-[#111111] prose-p:text-[#57534E] prose-a:text-[#D9541E]"
-        dangerouslySetInnerHTML={{ __html: page.content || page.body || "" }}
+        dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(page.content || page.body || "") }}
       />
     </article>
   );

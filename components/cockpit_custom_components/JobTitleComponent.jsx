@@ -18,7 +18,7 @@ export default function JobTitleComponent({ data }) {
           <span className="relative inline-flex rounded-full h-2 w-2 bg-[#D9541E]" />
         </span>
         <span className="text-[10px] font-mono font-bold tracking-widest text-[#D9541E]">
-          //
+          {"//"}
         </span>
       </span>
 
