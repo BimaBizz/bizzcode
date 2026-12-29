@@ -57,7 +57,7 @@ export const COCKPIT_MULTI_LANGUAGE_ENABLED = parseBoolean(
   process.env.NEXT_PUBLIC_COCKPIT_MULTI_LANGUAGE_ENABLED !== undefined
     ? process.env.NEXT_PUBLIC_COCKPIT_MULTI_LANGUAGE_ENABLED
     : process.env.COCKPIT_MULTI_LANGUAGE_ENABLED,
-  true
+  false
 );
 export const COCKPIT_DEFAULT_API_LOCALE = process.env.COCKPIT_DEFAULT_API_LOCALE || "";
 export const COCKPIT_LOCALE_MAP = parseLocaleMap(process.env.COCKPIT_LOCALE_MAP);
