@@ -1,9 +1,8 @@
 import { draftMode } from "next/headers";
 import { notFound, permanentRedirect } from "next/navigation";
-import { LOCALES } from "@/config/cockpit";
 import LayoutRenderer from "@/components/layout-renderer";
 import CockpitCollectionPage from "@/components/cockpit-collection-page";
-import { getAllPageSlugs, getPageBySlug, getSiteSettings } from "@/lib/cockpit-queries";
+import { getPageBySlug, getSiteSettings } from "@/lib/cockpit-queries";
 import { isSupportedLocale } from "@/lib/i18n";
 import { sanitizeCmsHtml } from "@/lib/sanitize";
 import { getItems } from "@/lib/cockpit";
@@ -12,18 +11,7 @@ import { getItems } from "@/lib/cockpit";
 // See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
 // export const instant = false;
 
-export async function generateStaticParams() {
-  const localeParams = await Promise.all(
-    LOCALES.map(async (locale) => {
-      const slugs = await getAllPageSlugs({ locale }).catch(() => []);
-      return slugs
-        .filter((slug) => slug && slug !== "home")
-        .map((slug) => ({ locale, slug: slug.split("/") }));
-    })
-  );
-
-  return localeParams.flat();
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params, searchParams }) {
   const { locale, slug } = await params;

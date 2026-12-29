@@ -1,8 +1,7 @@
 import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import CockpitImage from "@/components/cockpit-image";
-import { LOCALES } from "@/config/cockpit";
-import { getAllPostSlugs, getPostBySlug } from "@/lib/cockpit-queries";
+import { getPostBySlug } from "@/lib/cockpit-queries";
 import { isSupportedLocale } from "@/lib/i18n";
 import { sanitizeCmsHtml } from "@/lib/sanitize";
 
@@ -10,16 +9,7 @@ import { sanitizeCmsHtml } from "@/lib/sanitize";
 // See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
 // export const instant = false;
 
-export async function generateStaticParams() {
-  const allParams = await Promise.all(
-    LOCALES.map(async (locale) => {
-      const slugs = await getAllPostSlugs({ locale }).catch(() => []);
-      return slugs.map((slug) => ({ locale, slug }));
-    })
-  );
-
-  return allParams.flat();
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }) {
   const { locale, slug } = await params;
