@@ -222,3 +222,4 @@ Disable:
 - Dynamic metadata page sudah membaca field SEO Pro (`seo.title`, `seo.description`) dengan fallback ke field legacy.
 - Homepage locale akan mencoba render page route `/` dari Pages Pro saat flag aktif.
 - Untuk mapping komponen layout tambahan, tambahkan case baru di `components/layout-renderer.jsx` lalu update tabel mapping di atas agar sinkron.
+- Testing
